@@ -43,6 +43,9 @@ def buried(world: "VOTVWorld"):
 def time_sensitive(world: "VOTVWorld"):
     return bool(world.options.time_sensitive.value)
 
+def day_locked(world: "VOTVWorld"):
+    return bool(world.options.day_locked.value)
+
 def funny(world: "VOTVWorld"):
     return bool(world.options.funny_setting.value)
 
@@ -71,8 +74,7 @@ locations = {
     "Medkit":                           LocationInfo("In the Administration Office", "Alpha Base", region="Admin Room", enabled=world_item()),
     "Car Keys":                         LocationInfo("In the Administration Office", "Alpha Base", region="Admin Room", enabled=world_item()),
     "Cooking Book":                     LocationInfo("In the living quarters", "Alpha Base", region="Staff Room", enabled=world_item()),
-    # Disabled because it requires a specific event that might be skipped
-    # "Lead Pipe":                        LocationInfo("In the first vent above when entering the Signal Room", region="Signal Lab", rule=HasAny("Half Hook", "Hook")),
+    "Lead Pipe":                        LocationInfo("In the first vent above when entering the Signal Room", "Alpha Base", region="Signal Lab", enabled=_and(world_item(), day_locked), rule=HasAny("Half Hook", "Hook")),
     "Miniature Gas Can":                LocationInfo("On top of the garage in a corner", "Alpha Base", region="Alpha Roof", enabled=world_item(WorldItems.option_hidden)),
     **{f"Garage Gas Can {i+1}":         LocationInfo("", "Alpha Base", region="Garage", enabled=world_item()) for i in range(3)},
     "Alpha Toolbox":                    LocationInfo("", "Alpha Base", region="Garage", enabled=world_item()),
@@ -116,7 +118,7 @@ locations = {
     "Goat Trophy Head":                 LocationInfo("In the Abandoned Shack", "Abandoned Shack", region="Abandoned Shack", enabled=world_item()),
     "Seed Pack (The Thingy)":           LocationInfo("In the Abandoned Shack", "Abandoned Shack", region="Abandoned Shack", enabled=world_item(WorldItems.option_hidden)),
 
-    "Extinguish the Green Fire":        LocationInfo("In the Village, Day 8+, from 12:00 AM to 1:00 AM", "Village", complex=True, enabled=time_sensitive, region="Restricted Area", rule=Has("Day", DayItemFieldResolver(7), options=[OptionFilter(DayAsItems, True)], filtered_resolution=True)),
+    "Extinguish the Green Fire":        LocationInfo("In the Village, Day 8+, from 12:00 AM to 1:00 AM", "Village", complex=True, enabled=_and(time_sensitive, day_locked), region="Restricted Area", rule=Has("Day", DayItemFieldResolver(7), options=[OptionFilter(DayAsItems, True)], filtered_resolution=True)),
     "Compost Bucket 1":                 LocationInfo("In the Village's farm plot", "Village", region="Restricted Area", enabled=world_item(WorldItems.option_hidden)),
     "Compost Bucket 2":                 LocationInfo("In the Village's farm plot", "Village", region="Restricted Area", enabled=world_item(WorldItems.option_hidden)),
 
@@ -130,7 +132,7 @@ locations = {
     "Jar of Honey":                     LocationInfo("Atop the second utility pole from TR3", "Misc", rule=HasAny("Half Hook", "Hook"), enabled=world_item(WorldItems.option_extreme)),
     "Argemia Mug":                      LocationInfo("Atop the utility pole closest to the windmills", "Misc", rule=HasAny("Half Hook", "Hook"), enabled=world_item(WorldItems.option_extreme)),
     "Limestone Slab":                   LocationInfo("At 567.0/237.0 near the treehouse", "Misc", enabled=_and(buried, world_item(WorldItems.option_extreme)), rule=HasShovel() & Has("Metal Detector")),
-    "Antibreather Plush":               LocationInfo("Be in the Cave at 3:33 AM, then look in the larger nest", "Cave", complex=True, enabled=_and(time_sensitive, world_item(WorldItems.option_extreme)), region="Cave"),
+    "Antibreather Plush":               LocationInfo("Be in the Cave at 3:33 AM, then look in the larger nest", "Cave", complex=True, enabled=_and(time_sensitive, day_locked, world_item(WorldItems.option_extreme)), region="Cave"),
     "Erie Plush":                       LocationInfo("Bury a meat garbage bag at Sierra and wait for 1:00 AM", "Misc", complex=True, enabled=_and(buried, time_sensitive, world_item(WorldItems.option_extreme)), rule=HasShovel() & CanReachRegion("Signal Lab") & CanReachRegion("Alpha Stairs")),
     "Librarian Candle":                 LocationInfo("In the log under the lake surface", "Lake", enabled=_and(buried, world_item(WorldItems.option_extreme)), rule=HasShovel()),
     "Dream Plush":                      LocationInfo("Buried near the bottom side of the Lake", "Lake", enabled=_and(buried, world_item(WorldItems.option_extreme)), rule=HasShovel() & Has("Metal Detector")),
@@ -138,10 +140,10 @@ locations = {
     "Buried Cacti":                     LocationInfo("Next to the light pole left of Foxtrot", "Misc", enabled=_and(buried, world_item(WorldItems.option_extreme)), rule=HasShovel()),
     "Buried Drive Box":                 LocationInfo("Next to the pole in the grass circle across the river from Alpha Base", "Misc", enabled=_and(buried, world_item(WorldItems.option_extreme)), rule=HasShovel()),
     "Wall Clock":                       LocationInfo("In the Security Booth", "Misc", enabled=world_item()),
-    "Unknown Fruit":                    LocationInfo("At -785.5/-821.7, out of fence", "Misc", rule=CanReachRegion("Garage") & Has("Gas Can"), enabled=world_item(WorldItems.option_extreme)),  # Not strictly necessary but better with the ATV
+    "Unknown Fruit":                    LocationInfo("At -785.5/-821.7, out of fence", "Misc", rule=CanReachRegion("Garage") & Has("Gas Can (100)"), enabled=world_item(WorldItems.option_extreme)),  # Not strictly necessary but better with the ATV
     **{f"Forest Fuse {i+1}":            LocationInfo("At -331.9/-538.2", "Misc", enabled=_and(fuse, world_item(WorldItems.option_hidden))) for i in range(4)},
 
-    "Furfur Altar Leg 1":               LocationInfo("In the Antibreather nest, at -671.8/-563.8", "Cave", enabled=_and(time_sensitive, world_item(WorldItems.option_extreme)), region="Cave"),
+    "Furfur Altar Leg 1":               LocationInfo("In the Antibreather nest, at -671.8/-563.8", "Cave", enabled=_and(time_sensitive, day_locked, world_item(WorldItems.option_extreme)), region="Cave"),
     "Furfur Altar Leg 2":               LocationInfo("Buried between rocks in Stonehenge at 252.9/585.1", "Stonehenge", enabled=_and(buried, world_item(WorldItems.option_extreme)), region="Stonehenge", rule=HasShovel()),
     "Furfur Altar Top":                 LocationInfo("Buried under the dead tree in the Lake, between 3:00 AM and 4:00 AM", "Lake", region="Lake", enabled=_and(buried, time_sensitive, world_item(WorldItems.option_extreme)), rule=HasShovel()),
     "Furfur Plush":                     LocationInfo("Build the altar and burn a piece of meat under it", "Misc", complex=True, enabled=furfur_plush_enabled, rule=HasAll("Furfur Altar Leg 1", "Furfur Altar Leg 2", "Furfur Altar Top", "Lighter", "Ritual Knife")),
@@ -161,12 +163,12 @@ locations = {
     "Juliett Sandwich":                 LocationInfo("", "Misc", enabled=world_item(WorldItems.option_hidden)),
     "Whiskey Sandwich":                 LocationInfo("Behind the rocks nearby", "Misc", enabled=world_item(WorldItems.option_hidden)),
     "Stonehenge Sandwich":              LocationInfo("", "Stonehenge", enabled=world_item(WorldItems.option_hidden), region="Stonehenge"),
-    "Abandoned Shack Sandwich":         LocationInfo("", "Abandoned Shack", enabled=world_item()),
+    "Abandoned Shack Sandwich":         LocationInfo("", "Abandoned Shack", region="Abandoned Shack", enabled=world_item()),
     "Rozital Ship Sandwich":            LocationInfo("", "Misc", enabled=world_item()),
     "Fenced Trees Sandwich":            LocationInfo("", "Misc", enabled=world_item(), region="New Trees Area"),
     "Hole Sandwich":                    LocationInfo("", "The Hole", enabled=world_item()),
     "Cave Entrance Sandwich":           LocationInfo("", "Cave", enabled=world_item()),
-    "Cave Mushroom Pile Sandwich":      LocationInfo("", "Cave", enabled=_and(time_sensitive, world_item(WorldItems.option_hidden)), complex=True, region="Cave"),
+    "Cave Mushroom Pile Sandwich":      LocationInfo("", "Cave", enabled=_and(time_sensitive, day_locked, world_item(WorldItems.option_hidden)), complex=True, region="Cave"),
 
     "Bowtie 1":                         LocationInfo("In the New Trees area", "Misc", region="New Trees Area", enabled=world_item()),
     "Bowtie 2":                         LocationInfo("In the New Trees area", "Misc", region="New Trees Area", enabled=world_item()),
@@ -186,7 +188,7 @@ locations = {
     "Argemwell":                        LocationInfo("Type argemwell in a console, then listen for the music", "Misc", enabled=funny, rule=CanReachPotentialSpawnLocations()),
     "Gnarpwell":                        LocationInfo("Type gnarpwell in a console, then listen for the music", "Misc", enabled=funny, rule=CanReachPotentialSpawnLocations()),
     "Eriewell":                         LocationInfo("Type eriewell in a console, then listen for the music", "Misc", enabled=funny, rule=CanReachPotentialSpawnLocations()),
-    "Thiccfus Plush":                   LocationInfo("Type gooseworx.rufus in a console, then defeat it", "Misc", enabled=funny, rule=Has("Gas Can", options=[OptionFilter(WorldItems, WorldItems.option_base, "ge")], filtered_resolution=True)),
+    "Thiccfus Plush":                   LocationInfo("Type gooseworx.rufus in a console, then defeat it", "Misc", enabled=funny, rule=Has("Gas Can (100)", options=[OptionFilter(WorldItems, WorldItems.option_base, "ge")], filtered_resolution=True)),
     "Llama Plush":                      LocationInfo("Type llama.saatana in a console, then look for it nearby", "Misc", enabled=funny),
     "Maid Outfit":                      LocationInfo("Buried near the light post on the last turn to TR3", "Misc", enabled=_and(funny, buried), rule=HasShovel()),
 
@@ -224,7 +226,7 @@ locations = {
 
     **{f"Ball Joints Box {i+1}":        LocationInfo("In the gravel pile near Romeo", "Misc", enabled=goal({VOTVGoal.KERFUR_OMEGA}, also=_and(buried, world_item(WorldItems.option_hidden))), rule=HasShovel() & Has("Metal Detector")) for i in range(6)},
     **{f"TR{i+1} Limb Joints {j+1}":    LocationInfo("", f"TR{i+1}", enabled=goal({VOTVGoal.KERFUR_OMEGA}, also=world_item(WorldItems.option_hidden)), region=f"TR{i+1} Room") for i in range(3) for j in range(2)},
-    "Radioactive Capsule Blueprint":    LocationInfo("At the Green Hatch", "Green Hatch", enabled=goal({VOTVGoal.KERFUR_OMEGA}, also=world_item())),
+    "Radioactive Capsule Blueprint":    LocationInfo("At the Green Hatch", "Green Hatch", region="Green Hatch", enabled=goal({VOTVGoal.KERFUR_OMEGA}, also=world_item())),
     "TR1 Gas Welder 1":                 LocationInfo("", "TR1", enabled=goal({VOTVGoal.KERFUR_OMEGA}, also=world_item())),
     "TR1 Gas Welder 2":                 LocationInfo("", "TR1", enabled=goal({VOTVGoal.KERFUR_OMEGA}, also=world_item())),
     "Hole Gas Welder":                  LocationInfo("", "The Hole", enabled=goal({VOTVGoal.KERFUR_OMEGA}, also=world_item())),
@@ -237,7 +239,7 @@ locations = {
     "Omega AI Module":                  LocationInfo("", "Lake", complex=True, enabled=goal({VOTVGoal.KERFUR_OMEGA}, also=world_item()), region="Lake", rule=HasAny("Half Hook", "Hook", "Hacksaw")),
 
     "Buried Radioactive Capsule":       LocationInfo("", "TR2", enabled=goal({VOTVGoal.KERFUR_OMEGA}, also=_and(buried, world_item(WorldItems.option_hidden))), rule=HasShovel()),
-    "Crafted Radioactive Capsule":      LocationInfo("", "Misc", complex=True, enabled=_and(lambda world: bool(world.options.enable_crafted_capsule.value), goal({VOTVGoal.KERFUR_OMEGA}, also=world_item())), region="Cave", rule=HasAll("Hazmat Suit", "Gas Welder", "Radioactive Capsule Blueprint", "Pickaxe") & HasAny("Half Hook", "Hook")),
+    "Crafted Radioactive Capsule":      LocationInfo("", "Misc", complex=True, enabled=_and(lambda world: bool(world.options.enable_crafted_capsule.value), goal({VOTVGoal.KERFUR_OMEGA}, also=_and(world_item(), day_locked))), region="Cave", rule=HasAll("Hazmat Suit", "Gas Welder", "Radioactive Capsule Blueprint", "Pickaxe") & HasAny("Half Hook", "Hook")),
 
     "Basement Skull":                   LocationInfo("", "Alpha Base", enabled=goal({VOTVGoal.HELL_ROCK, VOTVGoal.BLACK_ARGEMIA_PLUSH}, also=world_item(WorldItems.option_hidden)), region="Alpha Stairs"),
     "Buried Box Skull":                 LocationInfo("At 263.25/-7.25", "Misc", enabled=goal({VOTVGoal.HELL_ROCK, VOTVGoal.BLACK_ARGEMIA_PLUSH}, also=_and(buried, world_item(WorldItems.option_extreme))), rule=HasShovel()),
@@ -257,7 +259,7 @@ locations = {
     # "Shrimp Pack":                      LocationInfo("In the fridge", "Alpha Base", enabled=goal({VOTVGoal.WHITE_ARGEMIA_PLUSH, VOTVGoal.BLACK_ARGEMIA_PLUSH}, also=argemia_plush(ArgemiaPlushes.option_rgbycm)), region="Staff Room"),  # Disabled for randomizing its key
     "Red Argemia Plush":                LocationInfo("In the hole near the estuary of the river in the top right", "Misc", enabled=goal({VOTVGoal.WHITE_ARGEMIA_PLUSH, VOTVGoal.BLACK_ARGEMIA_PLUSH}, also=argemia_plush(ArgemiaPlushes.option_rgb))),
     "Blue Argemia Plush":               LocationInfo("In the river between the first two bridges when walking towards the base", "Misc", enabled=goal({VOTVGoal.WHITE_ARGEMIA_PLUSH, VOTVGoal.BLACK_ARGEMIA_PLUSH}, also=argemia_plush(ArgemiaPlushes.option_rgb))),
-    "Green Argemia Plush":              LocationInfo("At the top of the mountain in the bottom left, out of fence", "Misc", enabled=goal({VOTVGoal.WHITE_ARGEMIA_PLUSH, VOTVGoal.BLACK_ARGEMIA_PLUSH}, also=argemia_plush(ArgemiaPlushes.option_rgb)), rule=CanReachRegion("Garage") & Has("Gas Can") | HasAny("Half Hook", "Hook", "Hiking Boots")),
+    "Green Argemia Plush":              LocationInfo("At the top of the mountain in the bottom left, out of fence", "Misc", enabled=goal({VOTVGoal.WHITE_ARGEMIA_PLUSH, VOTVGoal.BLACK_ARGEMIA_PLUSH}, also=argemia_plush(ArgemiaPlushes.option_rgb)), rule=CanReachRegion("Garage") & Has("Gas Can (100)", options=[OptionFilter(WorldItems, WorldItems.option_base, "ge")], filtered_resolution=True) | HasAny("Half Hook", "Hook", "Hiking Boots")),
     "Yellow Argemia Plush":             LocationInfo("Place a shrimp pack at each corner of the map and in the basement, then look up and away after midnight", "Misc", complex=True, enabled=goal({VOTVGoal.WHITE_ARGEMIA_PLUSH, VOTVGoal.BLACK_ARGEMIA_PLUSH}, also=argemia_plush(ArgemiaPlushes.option_rgbycm)), region="Alpha Stairs", rule=Has("Shrimp Pack", 16) & CanReachRegion("Staff Room") & CanReachRegion("Restricted Area")),
     "Cyan Argemia Plush":               LocationInfo("Put 12 shrimp packs in the emergency shower, and explode them", "Misc", complex=True, enabled=goal({VOTVGoal.WHITE_ARGEMIA_PLUSH, VOTVGoal.BLACK_ARGEMIA_PLUSH}, also=argemia_plush(ArgemiaPlushes.option_rgbycm)), region="Signal Lab", rule=Has("Shrimp Pack", 16) & CanReachRegion("Staff Room")),  # 17, -1 since we assume the players have the fridge Shrimp Pack
     "Magenta Argemia Plush":            LocationInfo("At the Rozital Ship after the lifecrystal signal is downloaded", "Misc", enabled=goal({VOTVGoal.WHITE_ARGEMIA_PLUSH, VOTVGoal.BLACK_ARGEMIA_PLUSH}, also=_and(lifecrystal_signal_enabled, argemia_plush(ArgemiaPlushes.option_rgbycm))), rule=Has("Lifecrystal Signal") & CanGetSignals(processing=False)),

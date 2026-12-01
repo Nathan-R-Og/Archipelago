@@ -74,6 +74,9 @@ def buried(classification: "ClassificationResolvable") -> "DynamicClassification
 def time_sensitive(classification: "ClassificationResolvable") -> "DynamicClassification":
     return lambda world: resolve(classification, world) if world.options.time_sensitive.value else {}
 
+def day_locked(classification: "ClassificationResolvable") -> "DynamicClassification":
+    return lambda world: resolve(classification, world) if world.options.day_locked.value else {}
+
 def recipe(classification: "ClassificationResolvable") -> "DynamicClassification":
     return lambda world: resolve(classification, world) if world.options.scrap_recipes_as_items.value else {}
 
@@ -198,14 +201,16 @@ extra_items = {
     "Fuse":                                             ExtraItem(world_item(lambda world: {IC.progression: 10} if world.options.fuse_replacement_locations.value else {})),
     "Random Fuse Blowout":                              ExtraItem(lambda world: {IC.progression | IC.trap: world.options.fuse_replacement_locations.value - 15}),
     "Crowbar":                                          ExtraItem(lambda world: {(IC.progression if world.options.world_items.value >= WorldItems.option_hidden else IC.useful): 1}),
-    "Gas Can":                                          ExtraItem(world_item({IC.progression: 1, IC.useful: 9, IC.filler: 9})),
+    "Gas Can (100)":                                    ExtraItem(world_item({IC.progression: 1, IC.useful: 5})),
     "Day":                                              ExtraItem(lambda world: {IC.progression: day_item_count(world)} if world.options.day_as_items.value else {}),
 
-    "Furfur Altar Leg 1":                               ExtraItem(lambda world: world_item(time_sensitive({(IC.progression if furfur_plush_enabled(world) else IC.filler): 1}), WorldItems.option_extreme)(world)),
+    "Furfur Altar Leg 1":                               ExtraItem(lambda world: world_item(day_locked(time_sensitive({(IC.progression if furfur_plush_enabled(world) else IC.filler): 1})), WorldItems.option_extreme)(world)),
     "Furfur Altar Leg 2":                               ExtraItem(lambda world: world_item(buried({(IC.progression if furfur_plush_enabled(world) else IC.filler): 1}), WorldItems.option_extreme)(world)),
     "Furfur Altar Top":                                 ExtraItem(lambda world: world_item(buried(time_sensitive({(IC.progression if furfur_plush_enabled(world) else IC.filler): 1})), WorldItems.option_extreme)(world)),
 
-    # "Lead Pipe":                                        ExtraItem({IC.useful: 1}),
+    "Miniature Gas Can":                                ExtraItem(world_item({IC.useful: 1}, WorldItems.option_hidden)),
+    "Gas Can (25)":                                     ExtraItem(world_item({IC.useful: 2, IC.filler: 2})),
+    "Lead Pipe":                                        ExtraItem(world_item(day_locked({IC.useful: 1}))),
     "Axe":                                              ExtraItem(world_item({IC.useful: 1}, WorldItems.option_hidden)),
     "Bike Helmet":                                      ExtraItem(world_item({IC.useful: 1}, WorldItems.option_hidden)),
     # "Digital Map":                                      ExtraItem({IC.useful: 1}),
@@ -242,10 +247,15 @@ extra_items = {
     "ATV wheel":                                        ExtraItem(world_item({IC.useful: 1})),
     "Positive Reputation":                              ExtraItem(lambda world: {IC.useful: world.options.ariral_reputation_items.value}),
 
+    "Gas Can (10)":                                     ExtraItem(world_item({IC.filler: 1})),
+    "Gas Can (8)":                                      ExtraItem(world_item({IC.filler: 2})),
+    "Gas Can (5)":                                      ExtraItem(world_item({IC.filler: 2})),
+    "Gas Can (2)":                                      ExtraItem(world_item({IC.filler: 1})),
+    "Gas Can (1)":                                      ExtraItem(world_item({IC.filler: 2})),
     "Paper Scrap Recipe":                               ExtraItem(recipe({IC.filler: 1})),
     "Wood Scrap Recipe":                                ExtraItem(recipe({IC.filler: 1})),
-    "Chicken Sandwich":                                 ExtraItem(plus({IC.filler: 7}, world_item(plus({IC.filler: 12}, buried({IC.filler: 1}), time_sensitive({IC.filler: 1})), WorldItems.option_hidden))),
     "Rubble Recipe":                                    ExtraItem(recipe({IC.filler: 1})),
+    "Chicken Sandwich":                                 ExtraItem(plus(world_item({IC.filler: 7}), world_item(plus({IC.filler: 10}, time_sensitive(day_locked({IC.filler: 1}))), WorldItems.option_hidden), world_item(plus({IC.filler: 2}, buried({IC.filler: 1})), WorldItems.option_extreme))),
     "Air Tablet":                                       ExtraItem(world_item({IC.filler: 1}, WorldItems.option_extreme)),
     "Fire Tablet":                                      ExtraItem(world_item(time_sensitive(buried({IC.filler: 1})), WorldItems.option_extreme)),
     "Earth Tablet":                                     ExtraItem(world_item(buried({IC.filler: 1}), WorldItems.option_extreme)),
@@ -272,7 +282,7 @@ extra_items = {
     # "Lantern":                                          ExtraItem({IC.filler: 1}),
     "Watering Can":                                     ExtraItem(plus(world_item({IC.filler: 2}), world_item({IC.filler: 1}, WorldItems.option_hidden))),
     "Deer Skull":                                       ExtraItem(world_item({IC.filler: 1}, WorldItems.option_hidden)),
-    "Antibreather Plush":                               ExtraItem(world_item(time_sensitive({IC.filler: 1}), WorldItems.option_extreme)),
+    "Antibreather Plush":                               ExtraItem(world_item(day_locked(time_sensitive({IC.filler: 1})), WorldItems.option_extreme)),
     "Erie Plush":                                       ExtraItem(world_item(buried(time_sensitive({IC.filler: 1})), WorldItems.option_extreme)),
     "Monique Plush":                                    ExtraItem(world_item({IC.filler: 1}, WorldItems.option_extreme)),
     "Furfur Plush":                                     ExtraItem(lambda world: {IC.filler: 1} if furfur_plush_enabled(world) else {}),

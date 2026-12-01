@@ -74,7 +74,7 @@ class ClimbingAccessibility(Choice):
     Fences: Assumes climbing will only be used for wire fences
     Full: Assumes climbing will be used wherever possible (Alpha roof, Village church)
     """
-    display_name="Climbing Accessibility"
+    display_name = "Climbing Accessibility"
     option_none = 0
     option_fences = 1
     option_full = 2
@@ -305,6 +305,13 @@ class TimeSensitive(DefaultOffToggle):
     """
     display_name = "Time Sensitive Locations"
 
+class DayLocked(DefaultOffToggle):
+    """
+    Determines if locations that are only possible to do after a certain number of in-game days have passed.
+    Locations required by the objective are always enabled. (Example: the ball joints for Kerfur-Omega)
+    """
+    display_name = "Day-Locked Locations"
+
 class FunnySetting(DefaultOffToggle):
     """
     Determines if items that require the "funny setting" are included as locations and items.
@@ -375,7 +382,7 @@ class VOTVOptions(PerGameCommonOptions):
     enable_crafted_capsule:         EnableCraftedCapsule
     survive_day:                    SurviveDay
     death_link:                     DeathLink
-    climbin_accessibility:          ClimbingAccessibility
+    climbing_accessibility:         ClimbingAccessibility
     day_as_items:                   DayAsItems
     scrap_recipes_as_items:         ScrapRecipesAsItems
     upgrades_as_items:              UpgradesAsItems
@@ -402,6 +409,7 @@ class VOTVOptions(PerGameCommonOptions):
     # shop_items:                     ShopItems
     buried_items:                   BuriedItems
     time_sensitive:                 TimeSensitive
+    day_locked:                     DayLocked
     funny_setting:                  FunnySetting
     argemia_plushes:                ArgemiaPlushes
     priority_complex_locations:     PriorityComplexLocations
@@ -421,20 +429,23 @@ votv_option_groups: Dict[str, List[type[Option]]] = {
         SurviveDay,
         DeathLink
     ],
-    "Item & Location Options": [
-        ClimbingAccessibility,
+    "Items Options": [
+        WorldItems,
         DayAsItems,
         ScrapRecipesAsItems,
         UpgradesAsItems,
         PhysicalModulesAsItems,
         ATVUpgradesAsItems,
-        WorldItems,
         DoorsAsItems,
         BreakersAsItems,
         AriralReputationItems,
         AriralReputationAmount,
         BonusPointsChance,
         BonusPointsAmount,
+        TrapChance
+    ],
+    "Locations Options": [
+        ClimbingAccessibility,
         SurviveDayLocations,
         SignalLocations,
         BackwardsSignalLevels,
@@ -449,13 +460,13 @@ votv_option_groups: Dict[str, List[type[Option]]] = {
         # ShopItems,
         BuriedItems,
         TimeSensitive,
+        DayLocked,
         FunnySetting,
         ArgemiaPlushes,
         PriorityComplexLocations,
         KerfurOmegaEnabled,
         HellRockEnabled,
         LambertPlushEnabled,
-        GreenCabinetEnabled,
-        TrapChance
+        GreenCabinetEnabled
     ]
 }
