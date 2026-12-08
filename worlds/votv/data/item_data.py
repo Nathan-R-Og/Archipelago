@@ -202,7 +202,7 @@ extra_items = {
     "Random Fuse Blowout":                              ExtraItem(lambda world: {IC.progression | IC.trap: world.options.fuse_replacement_locations.value - 15}),
     "Crowbar":                                          ExtraItem(lambda world: {(IC.progression if world.options.world_items.value >= WorldItems.option_hidden else IC.useful): 1}),
     "Gas Can (100)":                                    ExtraItem(world_item({IC.progression: 1, IC.useful: 5})),
-    "Day":                                              ExtraItem(lambda world: {IC.progression: day_item_count(world)} if world.options.day_as_items.value else {}),
+    "Day":                                              ExtraItem(lambda world: {IC.progression: day_item_count(world)}),
 
     "Furfur Altar Leg 1":                               ExtraItem(lambda world: world_item(day_locked(time_sensitive({(IC.progression if furfur_plush_enabled(world) else IC.filler): 1})), WorldItems.option_extreme)(world)),
     "Furfur Altar Leg 2":                               ExtraItem(lambda world: world_item(buried({(IC.progression if furfur_plush_enabled(world) else IC.filler): 1}), WorldItems.option_extreme)(world)),

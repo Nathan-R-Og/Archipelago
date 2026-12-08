@@ -34,13 +34,25 @@ def is_goal_enabled(world: "VOTVWorld", goal: VOTVGoal, also: Callable[["VOTVWor
     ) and also(world)
 
 def furfur_plush_enabled(world: "VOTVWorld"):
-    return bool(world.options.buried_items.value and world.options.time_sensitive.value and world.options.world_items.value >= WorldItems.option_extreme)
+    return bool(
+        world.options.buried_items.value
+        and world.options.time_sensitive.value
+        and world.options.day_locked.value
+        and world.options.world_items.value >= WorldItems.option_extreme
+    )
 
 def day_item_count(world: "VOTVWorld"):
+    if (
+        world.options.objective.value != VOTVGoal.SURVIVE
+        and world.options.survive_days_locations.value == 0
+        and not world.options.day_as_items.value
+    ):
+        return 0
+
     return max(
         world.options.survive_days_locations.value,
         world.options.survive_day.value if world.options.objective == VOTVGoal.SURVIVE else 0,
-        7 if world.options.time_sensitive.value else 0,  # Green Fire Rock is only obtainable on Day 8+
+        7 if world.options.time_sensitive.value else 0,  # Green Fire Rock is only obtainable on day 8+. This also covers the cave only being accessible on day 3+
         1 if world.options.daily_task_locations.value else 0
     )
 

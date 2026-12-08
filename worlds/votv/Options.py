@@ -28,22 +28,22 @@ def create_option_groups() -> List[OptionGroup]:
 class Objective(Choice):
     """
     Determines what is the objective of the run.
+    Kerfur-Omega: Build a Kerfur-Omega (requires all parts and recipes).
+    Hell Rock: Get the Hell Rock (requires the 7 Skulls).
+    White Argemia Plush: Get the White Argemia Plush (requires the 6 Argemia Plushes).
+    Black Argemia Plush: Get the Black Argemia Plush (requires the 6 Argemia Plushe and 7 Skulls).
+    Lambert Plush: Summon the Lambert Plush (requires all 4 Runes and the Ritual Knife).
+    Green Cabinet: Open the Green Cabinet (requires the 9 Tiles).
+    Survive: Survive for a set amount of days. This will automatically enable Days as Items.
     """
     display_name = "Objective"
     option_kerfur_omega = int(VOTVGoal.KERFUR_OMEGA)
-    """Build a Kerfur-Omega"""
     option_hell_rock = int(VOTVGoal.HELL_ROCK)
-    """Get the Hell Rock"""
     option_white_argemia_plush = int(VOTVGoal.WHITE_ARGEMIA_PLUSH)
-    """Get the White Argemia Plush"""
     option_black_argemia_plush = int(VOTVGoal.BLACK_ARGEMIA_PLUSH)
-    """Get the Black Argemia Plush"""
     option_lambert_plush = int(VOTVGoal.LAMBERT_PLUSH)
-    """Summon the Lambert Plush"""
     option_green_cabinet = int(VOTVGoal.GREEN_CABINET)
-    """Open the Green Cabinet"""
     option_survive = int(VOTVGoal.SURVIVE)
-    """Survive for a set amount of days"""
     default = int(VOTVGoal.KERFUR_OMEGA)
 
 class EnableCraftedCapsule(DefaultOffToggle):
@@ -83,6 +83,7 @@ class ClimbingAccessibility(Choice):
 class DayAsItems(DefaultOffToggle):
     """
     Determines if you need to unlock days as items.
+    Automatically enabled if the objective is set to Survive of there are Survive Day locations.
     """
     display_name = "Day As Items"
 
@@ -200,6 +201,7 @@ class BonusPointsAmount(Range):
 class SurviveDayLocations(Range):
     """
     Determines the maximum day to create "Survive Day N" location for.
+    Enabling this will automatically enable Days as Items.
     """
     display_name = "Survive Day Locations"
     range_start = 0
@@ -234,6 +236,7 @@ class DailyTaskLocations(Range):
 class FuseReplacementLocations(Range):
     """
     Determines the number of "Replace Fuse" locations to create.
+    Enabling this will turn map fuses into locations and items as part of the randomization.
     """
     display_name = "Replace Fuse Locations"
     range_start = 0
@@ -269,7 +272,8 @@ class TrashBagsLocations(Range):
 
 class MaintenanceTasks(DefaultOffToggle):
     """
-    Determines if maintenance advancements are locations.
+    Determines if maintenance advancements (cleaning and repairing) are locations.
+    Enabling this will turn the map spong into a location and item as part of the randomization.
     """
     display_name = "Maintenance Tasks As Locations"
 
@@ -294,21 +298,21 @@ class RockCandles(DefaultOffToggle):
 class BuriedItems(DefaultOnToggle):
     """
     Determines if items that require digging out are included as locations.
-    Locations required by the objective are always enabled. (Example: the ball joints for Kerfur-Omega)
+    Locations required by the objective are always enabled. (Example: the Ball Joints for Kerfur-Omega)
     """
     display_name = "Buried Items As Locations"
 
 class TimeSensitive(DefaultOffToggle):
     """
     Determines if locations that are in-game-time-sensitive are enabled.
-    Locations required by the objective are always enabled. (Example: the ball joints for Kerfur-Omega)
+    Locations required by the objective are always enabled. (Example: the Ball Joints for Kerfur-Omega)
     """
     display_name = "Time Sensitive Locations"
 
 class DayLocked(DefaultOffToggle):
     """
-    Determines if locations that are only possible to do after a certain number of in-game days have passed.
-    Locations required by the objective are always enabled. (Example: the ball joints for Kerfur-Omega)
+    Determines if locations that are only possible to do after a certain number of in-game days have passed are enabled.
+    Locations required by the objective are always enabled. (Example: the Ball Joints for Kerfur-Omega)
     """
     display_name = "Day-Locked Locations"
 

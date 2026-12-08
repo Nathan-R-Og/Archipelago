@@ -4,7 +4,7 @@ from rule_builder.options import OptionFilter
 from rule_builder.rules import CanReachRegion, Has, HasAll, HasAllCounts, HasAny, HasFromList, Rule
 
 from ..Utils import CanGetSignals, CanReachPotentialSpawnLocations, DayItemFieldResolver, HasShovel, is_goal_enabled, furfur_plush_enabled, lifecrystal_signal_enabled
-from ..Options import ArgemiaPlushes, ClimbingAccessibility, DayAsItems, ScrapRecipesAsItems, UpgradesAsItems, WorldItems
+from ..Options import ArgemiaPlushes, ClimbingAccessibility, ScrapRecipesAsItems, UpgradesAsItems, WorldItems
 from ..Types import VOTVGoal
 from ..Constants import (
     max_days,
@@ -118,7 +118,7 @@ locations = {
     "Goat Trophy Head":                 LocationInfo("In the Abandoned Shack", "Abandoned Shack", region="Abandoned Shack", enabled=world_item()),
     "Seed Pack (The Thingy)":           LocationInfo("In the Abandoned Shack", "Abandoned Shack", region="Abandoned Shack", enabled=world_item(WorldItems.option_hidden)),
 
-    "Extinguish the Green Fire":        LocationInfo("In the Village, Day 8+, from 12:00 AM to 1:00 AM", "Village", complex=True, enabled=_and(time_sensitive, day_locked), region="Restricted Area", rule=Has("Day", DayItemFieldResolver(7), options=[OptionFilter(DayAsItems, True)], filtered_resolution=True)),
+    "Extinguish the Green Fire":        LocationInfo("In the Village, Day 8+, from 12:00 AM to 1:00 AM", "Village", complex=True, enabled=_and(time_sensitive, day_locked), region="Restricted Area", rule=Has("Day", DayItemFieldResolver(7))),
     "Compost Bucket 1":                 LocationInfo("In the Village's farm plot", "Village", region="Restricted Area", enabled=world_item(WorldItems.option_hidden)),
     "Compost Bucket 2":                 LocationInfo("In the Village's farm plot", "Village", region="Restricted Area", enabled=world_item(WorldItems.option_hidden)),
 
@@ -194,7 +194,7 @@ locations = {
 
     **{f"Survive Day {i+1}":            LocationInfo("", "Tasks",
         enabled=lambda world, n=i: world.options.objective.value == VOTVGoal.SURVIVE and n == world.options.survive_day.value - 1 or n < world.options.survive_days_locations.value and (world.options.objective.value != VOTVGoal.SURVIVE or n < world.options.survive_day.value),
-        rule=Has("Day", DayItemFieldResolver(i+1), options=[OptionFilter(DayAsItems, True)], filtered_resolution=True)
+        rule=Has("Day", DayItemFieldResolver(i+1))
     ) for i in range(max_days)},
     **{f"Sell Level {j} Signal {i+1}":  LocationInfo("", "Tasks",
         enabled=lambda world, n=i: n < world.options.signal_locations.value,
@@ -202,7 +202,7 @@ locations = {
     ) for j in range(4) for i in range(max_signal_locations)},
     **{f"Daily Task Done {i+1}":        LocationInfo("", "Tasks",
         enabled=lambda world, n=i: n < world.options.daily_task_locations.value,
-        rule=Has("Day", DayItemFieldResolver(1), options=[OptionFilter(DayAsItems, True)], filtered_resolution=True) & CanGetSignals(processing=True),  # There's no daily taks on the first day. This assumes you start on day 1 (the whole world does tbh)
+        rule=Has("Day", DayItemFieldResolver(1)) & CanGetSignals(processing=True),  # There's no daily taks on the first day. This assumes you start on day 1 (the whole world does tbh)
     ) for i in range(max_daily_tasks_locations)},
     **{f"Repair Server {i+1}":          LocationInfo("", "Tasks", enabled=lambda world, n=i: n < world.options.server_repair_locations.value) for i in range(max_server_repair_locations)},
     **{f"Repair Transformer {i+1}":     LocationInfo("", "Tasks", enabled=lambda world, n=i: n < world.options.transformer_repair_locations.value) for i in range(max_transformer_repair_locations)},

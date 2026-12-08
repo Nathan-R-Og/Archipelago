@@ -2,7 +2,7 @@ from typing import NamedTuple
 
 from rule_builder.options import OptionFilter
 from rule_builder.rules import Has, HasAll, HasAny, Rule, True_
-from worlds.votv.Options import DayAsItems, DoorsAsItems, ClimbingAccessibility, WorldItems
+from worlds.votv.Options import DoorsAsItems, ClimbingAccessibility, WorldItems
 from worlds.votv.Utils import DayItemFieldResolver
 
 class EntranceInfo(NamedTuple):
@@ -40,7 +40,7 @@ regions = {
         door_entrance("TR3 Room"),
         EntranceInfo("Climb up", "Alpha Roof", access_rule=HasAny("Half Hook", "Hook") | OptionFilter(ClimbingAccessibility, ClimbingAccessibility.option_full)),
         EntranceInfo("Dive under", "Lake", access_rule=HasAll("Scuba Mask", "Scuba Mask Tank")),
-        EntranceInfo("Open the cave", "Cave", access_rule=Has("Day", DayItemFieldResolver(3)) | OptionFilter(DayAsItems, False)),
+        EntranceInfo("Open the cave", "Cave", access_rule=Has("Day", DayItemFieldResolver(3))),
         fence_entrance("New Trees Area"),
         fence_entrance("Restricted Area"),
         fence_entrance("Stonehenge"),

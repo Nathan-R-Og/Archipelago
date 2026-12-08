@@ -166,7 +166,6 @@ class VOTVWorld(World):
                 "SurviveDay":                   self.options.survive_day.value,
                 "BuriedItems":                  self.options.buried_items.value,
                 "ArgemiaPlushes":               self.options.argemia_plushes.value,
-                "TrapChance":                   self.options.trap_chance.value,
                 "RockCandles":                  self.options.rock_candles.value,
                 "DoorsAsItems":                 self.options.doors_as_items.value,
                 "AriralReputationItems":        self.options.ariral_reputation_items.value,
@@ -175,10 +174,8 @@ class VOTVWorld(World):
             },
             "Version": [self.world_version.major, self.world_version.minor, self.world_version.build],
             "Seed": self.multiworld.seed_name,  # to verify the server's multiworld
-            "Slot": self.multiworld.player_name[self.player],  # to connect to server
             "ItemNames": reduce(lambda acc, x: {**acc, x: (acc[x] if x in acc else 0) + 1}, item_names, {}),  # unique names of all the items in our pool
-            "ShopItems": {x: True for x in item_names if x in shop_items},  # unique names of all the items that should stay in the shop
-            "TotalLocations": get_total_locations(self)  # get_total_locations(self) comes from Locations.py
+            # "ShopItems": {x: True for x in item_names if x in shop_items},  # unique names of all the items that should stay in the shop
         }
 
         return slot_data
